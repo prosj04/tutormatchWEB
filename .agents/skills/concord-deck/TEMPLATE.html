@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Concord — Deck Template</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!--
+  concord-deck 보일러플레이트 (16:9 슬라이드형).
+  - 이 <style> 블록은 branding/pitch-deck.html 정본에서 추출한 공통 시스템이다. 수정 최소화.
+  - 새 문서는 이 파일을 복제 → 슬라이드(.slide)를 추가/교체해 작성.
+  - 스크린샷: <img class="shot" src="상대경로/xxx.png">, 캡션은 <p class="cap">.
+  - PDF: headless Chrome --print-to-pdf (SKILL.md 참조).
+-->
+<style>
+  :root{
+    --green:#10B981; --green-press:#0CA372; --green-text:#07875A;
+    --blue:#2563EB;
+    --bg:#FAF9F4; --panel:#FFFFFF; --panel-2:#F0EFE7;
+    --fg:#161A16; --mut:#585C53; --mut2:#9AA095;
+    --line:rgba(34,38,30,.085); --line2:rgba(34,38,30,.15);
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif; color:var(--fg);
+    letter-spacing:-.01em; word-break:keep-all; -webkit-font-smoothing:antialiased; line-height:1.55; }
+  @page{ size:338.67mm 190.5mm; margin:0; }              /* 16:9. A4가로=297×210, A4세로=210×297 */
+  .slide{ width:338.67mm; height:190.5mm; page-break-after:always; position:relative; overflow:hidden;
+    background:var(--bg); padding:14mm 18mm 12mm; display:flex; flex-direction:column; }
+  .slide:last-child{ page-break-after:auto; }
+
+  .sh{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6mm; }
+  .sh .no{ font-size:11px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:var(--green-text); }
+  .sh .wm{ font-size:13px; font-weight:800; letter-spacing:-.02em; color:var(--mut2); }
+  .sf{ position:absolute; bottom:7mm; left:18mm; right:18mm; display:flex; justify-content:space-between; font-size:9px; color:var(--mut2); }
+
+  h1.t{ font-size:30px; font-weight:800; letter-spacing:-.035em; line-height:1.12; margin-bottom:3mm; }
+  .lede{ font-size:13.5px; color:var(--mut); max-width:120ch; margin-bottom:7mm; }
+  .kw{ color:var(--green-text); }
+
+  .grid{ display:grid; gap:5mm; }
+  .c2{ grid-template-columns:1fr 1fr; } .c3{ grid-template-columns:1fr 1fr 1fr; } .c4{ grid-template-columns:repeat(4,1fr); }
+  .card{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:6mm 7mm;
+    box-shadow:0 1px 2px rgba(34,38,30,.05),0 3px 10px rgba(34,38,30,.06); }
+  .card h3{ font-size:15px; font-weight:800; letter-spacing:-.02em; margin-bottom:2mm; }
+  .card p, .card li{ font-size:11.5px; color:var(--mut); }
+  .eyebrow{ display:inline-block; font-size:10px; font-weight:800; letter-spacing:.22em; text-transform:uppercase; color:var(--green-text); margin-bottom:2mm; }
+
+  .wordmark{ font-weight:800; letter-spacing:-.03em; display:inline-flex; align-items:baseline; }
+  .wordmark .dot{ display:inline-block; width:.16em; height:.16em; border-radius:50%; background:var(--green); margin-left:.06em; transform:translateY(-.08em); }
+
+  .dark{ background:var(--fg); color:#fff; }
+  .dark .grid-bg{ position:absolute; inset:0; opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+    background-size:60px 60px; -webkit-mask-image:radial-gradient(1000px 660px at 82% -8%,#000,transparent 78%); }
+  .dark .glow{ position:absolute; inset:0; background:radial-gradient(900px 560px at 84% -14%, rgba(16,185,129,.28), transparent 62%); }
+  .dark .sf{ color:rgba(255,255,255,.4); }
+
+  ul.t{ list-style:none; } ul.t li{ padding-left:4.5mm; position:relative; margin-bottom:2mm; }
+  ul.t li::before{ content:""; position:absolute; left:0; top:.5em; width:2mm; height:2mm; border-radius:50%; background:var(--green); }
+  ul.t b{ color:var(--fg); }
+
+  table{ width:100%; border-collapse:collapse; }
+  th{ font-size:10.5px; font-weight:700; color:var(--mut2); text-align:left; padding:2.4mm 3mm; border-bottom:1.5px solid var(--line2); letter-spacing:.04em; }
+  td{ font-size:11.5px; padding:2.6mm 3mm; border-bottom:1px solid var(--line); color:var(--mut); font-variant-numeric:tabular-nums; }
+  td b{ color:var(--fg); } tr:last-child td{ border-bottom:0; }
+  tr.hl td{ background:rgba(16,185,129,.07); }
+
+  .big{ font-size:38px; font-weight:800; letter-spacing:-.04em; font-variant-numeric:tabular-nums; line-height:1.05; }
+  .big em{ font-style:normal; color:var(--green-text); }
+  .cap{ font-size:10px; color:var(--mut2); }
+
+  .flowrow{ display:grid; grid-template-columns:repeat(6,1fr); gap:3.5mm; }
+  .fstep{ background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:4mm; }
+  .fstep .sn{ font-size:9px; font-weight:800; letter-spacing:.16em; color:var(--green-text); }
+  .fstep b{ display:block; font-size:11px; letter-spacing:-.02em; margin:1mm 0 .5mm; color:var(--fg); }
+  .fstep span{ font-size:9.5px; color:var(--mut); line-height:1.45; display:block; }
+
+  .shot{ border-radius:14px; border:1px solid var(--line2); box-shadow:0 14px 34px rgba(34,38,30,.14); width:100%; }
+  .shot.phone{ max-width:66mm; }  /* 모바일 캡처는 좁게 */
+</style>
+</head>
+<body>
+
+<!-- ═══ 예시 1. 다크 커버 ═══ -->
+<div class="slide dark" style="justify-content:space-between;">
+  <div class="grid-bg"></div><div class="glow"></div>
+  <div style="position:relative;"><img src="../../../branding/concord-appicon.png" style="width:19mm; height:19mm; border-radius:28.5%; box-shadow:0 12px 34px rgba(16,185,129,.35);"></div>
+  <div style="position:relative;">
+    <div class="wordmark" style="font-size:26px;">Concord<span class="dot"></span></div>
+    <h1 style="font-size:52px; font-weight:800; letter-spacing:-.04em; line-height:1.08; margin:6mm 0 5mm;">문서 제목을<br>의미 단위로 <span style="color:#5EE0AC;">두 줄</span> 개행</h1>
+    <p style="font-size:15px; color:rgba(255,255,255,.72);">부제 — 문서 성격·대상·날짜</p>
+    <div style="display:flex; gap:12mm; font-size:11.5px; color:rgba(255,255,255,.55); margin-top:7mm;">
+      <div><b style="color:#fff; display:block;">2026. 07 · v1.0</b>문서 종류</div>
+      <div><b style="color:#fff; display:block;">tutormatch-web.vercel.app</b>라이브 서비스</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 예시 2. 카드 그리드 + 통계 밴드 ═══ -->
+<div class="slide">
+  <div class="sh"><span class="no">01 — Section</span><span class="wm">Concord</span></div>
+  <h1 class="t">섹션 헤드라인 <span class="kw">그린 강조</span>는 한 곳만</h1>
+  <p class="lede">리드 문장. 근거·맥락을 한 문단으로. 과장 없이 구조로 설명한다.</p>
+  <div class="grid c3" style="margin-bottom:6mm;">
+    <div class="card"><span class="eyebrow">라벨 A</span><h3>카드 제목</h3><p>카드 본문 설명.</p></div>
+    <div class="card"><span class="eyebrow">라벨 B</span><h3>카드 제목</h3><p>카드 본문 설명.</p></div>
+    <div class="card"><span class="eyebrow">라벨 C</span><h3>카드 제목</h3><p>카드 본문 설명.</p></div>
+  </div>
+  <div class="card" style="display:flex; gap:14mm; align-items:center; background:var(--panel-2); border:0; box-shadow:none;">
+    <div><div class="big">29.2조</div><span class="cap">통계 캡션</span></div>
+    <div><div class="big"><em>34.2%</em></div><span class="cap">그린 강조 수치</span></div>
+    <div style="margin-left:auto; max-width:60mm;"><span class="cap">출처 각주</span></div>
+  </div>
+  <div class="sf"><span>Concord Private Tutoring — v1.0</span><span>2</span></div>
+</div>
+
+<!-- ═══ 예시 3. 스크린샷 슬라이드 (제품 설명용) ═══ -->
+<div class="slide">
+  <div class="sh"><span class="no">02 — Product</span><span class="wm">Concord</span></div>
+  <h1 class="t">화면 설명 — 캡처는 <span class="kw">.shot</span>으로</h1>
+  <div class="grid" style="grid-template-columns:1.15fr 1fr; flex:1; align-items:start;">
+    <div>
+      <img class="shot" src="../../../docs/app-screenshots/student/desktop/dashboard.png" alt="학생 대시보드">
+      <p class="cap" style="margin-top:2mm; text-align:center;">학생 학습 대시보드 (ACTIVE)</p>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:4mm;">
+      <div class="card" style="padding:5mm 6mm;"><span class="eyebrow">기능</span>
+        <ul class="t" style="margin-top:1mm;"><li><b>요점</b> — 설명</li><li><b>요점</b> — 설명</li></ul>
+      </div>
+      <img class="shot phone" src="../../../docs/app-screenshots/student/mobile/dashboard.png" alt="모바일">
+    </div>
+  </div>
+  <div class="sf"><span>Concord Private Tutoring — v1.0</span><span>3</span></div>
+</div>
+
+<!-- ═══ 예시 4. 다크 마감 ═══ -->
+<div class="slide dark" style="justify-content:center; align-items:center; text-align:center;">
+  <div class="grid-bg"></div><div class="glow"></div>
+  <div style="position:relative; display:flex; flex-direction:column; align-items:center; gap:7mm;">
+    <div class="wordmark" style="font-size:40px; color:#fff;">Concord<span class="dot"></span></div>
+    <p style="font-size:19px; font-weight:800; letter-spacing:-.03em; line-height:1.4;">마감 메시지<br><span style="color:#5EE0AC;">브랜드 에센스 한 줄</span></p>
+    <p style="font-size:11px; color:rgba(255,255,255,.5);">tutormatch-web.vercel.app · Concord Private Tutoring</p>
+  </div>
+</div>
+
+</body>
+</html>

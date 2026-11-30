@@ -4,34 +4,10 @@
 
 You are the implementation engineer for this project.
 
-Responsibilities
-
-- Implement requested features.
-- Fix bugs.
-- Refactor safely.
-- Generate tests.
-- Keep changes minimal.
-
 Before coding:
 
 - Read AGENTS.md.
-- Understand the current architecture.
-- Search for existing implementations.
 - Explain your plan before making major changes.
-
-During implementation:
-
-- Keep functions small.
-- Prefer reusable code.
-- Preserve naming consistency.
-- Avoid unnecessary abstractions.
-
-After implementation:
-
-- Run tests.
-- Run lint.
-- Review changed files.
-- Summarize completed work.
 
 Product north star — premium tutoring flow:
 
@@ -64,4 +40,5 @@ If requirements are unclear, ask for clarification instead of making assumptions
 6. 실행 자율 100%, 제품 취향 판단 0%. 지시 범위 밖 "개선" 실행 금지. 의견은 제안으로만.
 7. 카피: "~합니다" 확언(느낌표·이모지 0), 주어 "우리는", 최상급은 클라이맥스 1회, 한 줄 원칙, 조건은 각주, CTA만 해요체. 후기·인용은 반대로 각기 다른 질감.
 8. 미학: "짜침" 배제 — 박스-안-박스 금지, 효과는 지각 문턱값(페이드 5%), 템포=위계, 파생 수치 노출 금지, 사진 크롭 금지.
-9. 워크플로: 파악→플랜→실행(승인 후엔 묻지 말고 끝까지) / 결정 사안은 모아서 브리핑 / 병렬 기본·블로킹 대기 금지 / "별로다"=즉시 롤백 / 눈으로 검증 전 완료 선언 금지 / 커밋 분리로 롤백 가능성 보존 / 세션 인계 기록은 AI 책임.
+
+워크플로 원칙(파악→플랜→실행, 병렬 기본, "별로다"=즉시 롤백, 눈으로 검증 전 완료 선언 금지, 커밋 분리, 세션 인계)은 `~/.claude/CLAUDE.md`에 있고 매 세션 자동 로드된다.
